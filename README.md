@@ -1,129 +1,72 @@
-# BLT-MCP Prototype (GSoC 2026)
+# BLT-MCP
 
-Production-ready Model Context Protocol (MCP) server for OWASP BLT.
+BLT-MCP is a Model Context Protocol server for OWASP BLT.
 
-## What Mentors Can Verify Quickly
+It provides a clean interface for MCP clients that need to read BLT data, run authenticated actions, and reuse security-focused prompt templates.
 
-- MCP Resources, Tools, and Prompts are implemented.
-- Real BLT API integration is used.
-- Two transports are supported: `stdio` and HTTP/SSE.
-- Structured error handling, retry, and rate limiting are implemented.
-- Tests pass from the `tests` folder.
+## Current scope
 
-## One-Folder Architecture
+The server currently includes:
 
-Runtime code is now organized in a single package folder:
+- MCP resources for issues, contributors, projects, hunts, rewards, leaderboard, and stats
+- MCP tools for read operations and authenticated write operations
+- MCP prompts for triage, remediation planning, contribution review, and reporting
+- two transports:
+  - `stdio` for desktop MCP clients
+  - `http` (HTTP/SSE) for service and web integrations
 
-- `blt_mcp/`
-  - `server.py`
-  - `http_server.py`
-  - `blt_client.py`
-  - `resources.py`
-  - `tools.py`
-  - `prompts.py`
-  - `auth.py`
-
-Tests are in `tests/test_server.py`.
-
-## Quick Start
+## Quick start
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install pytest pytest-asyncio httpx tenacity
-python -m pytest tests -q
+pip install -r requirements.txt
+pip install -r requirements-dev.txt
+pytest -q
 ```
 
-## Run the MCP Server
-
-`stdio` mode:
+Run in stdio mode:
 
 ```bash
 python -m blt_mcp
 ```
 
-HTTP/SSE mode:
+Run in HTTP mode:
 
 ```bash
 MCP_TRANSPORT=http python -m blt_mcp
 ```
 
-## Core MCP Surface
+## Configuration
 
-### Resources
+Required:
 
-- `blt://issues`
-- `blt://issues/{id}`
-- `blt://leaderboard`
-- `blt://contributors`
-- `blt://contributors/{username}`
-- `blt://projects`
-- `blt://projects/{id}`
-- `blt://rewards`
-- `blt://stats`
-- `blt://hunts`
-- `blt://hunts/{id}`
-- `blt://ecosystem`
-- `blt://api-endpoints`
+- `BLT_API_KEY`
 
-### Tools
+Common optional settings:
 
-- `submit_issue`
-- `update_issue_status`
-- `add_comment`
-- `award_bacon`
-- `get_issues`
-- `get_issue`
-- `get_leaderboard`
-- `get_contributor`
-- `search_issues`
-- `triage_issue`
-- `get_platform_stats`
+- `MCP_API_KEYS`
+- `BLT_BASE_URL` (default: `https://www.bugheist.com`)
+- `MCP_TRANSPORT` (`stdio` or `http`)
+- `MCP_HOST` (default: `0.0.0.0`)
+- `MCP_PORT` (default: `8080`)
+- `LOG_LEVEL` (default: `INFO`)
 
-### Prompts
+## Repository docs
 
-- `triage_vulnerability`
-- `plan_remediation`
-- `review_contribution`
-- `generate_security_report`
-- `onboard_contributor`
+- `ARCHITECTURE.md` design choices and module boundaries
+- `DEPLOYMENT.md` deployment runbook
+- `INTEGRATIONS.md` BLT ecosystem mapping
+- `MCP_Production_Readiness_Report.md` readiness assessment and timeline
 
-## Official Reference Links (Mentor-Facing)
+## Project state
 
-### BLT and GSoC
+This is a production-minded prototype: complete enough for technical review and realistic integration testing, with a clear hardening path for strict production use.
 
-- OWASP BLT org: [https://github.com/OWASP-BLT](https://github.com/OWASP-BLT)
-- BLT main repo: [https://github.com/OWASP-BLT/BLT](https://github.com/OWASP-BLT/BLT)
-- BLT live platform: [https://www.bugheist.com](https://www.bugheist.com)
-- OWASP GSoC ideas page: [https://owasp.org/www-community/initiatives/gsoc/gsoc2026ideas](https://owasp.org/www-community/initiatives/gsoc/gsoc2026ideas)
+## References
 
-## MCP and Protocol
-
-- MCP docs: [https://modelcontextprotocol.io/docs](https://modelcontextprotocol.io/docs)
-- MCP Python SDK: [https://github.com/modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk)
-- JSON-RPC 2.0: [https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)
-
-### Security References
-
-- OAuth token introspection (RFC 7662): [https://datatracker.ietf.org/doc/html/rfc7662](https://datatracker.ietf.org/doc/html/rfc7662)
-- OWASP Top 10: [https://owasp.org/www-project-top-ten/](https://owasp.org/www-project-top-ten/)
-
-### Project Lead and Community
-
-- Donnie Brown (BLT Project Lead): [https://github.com/Donnie-Brown](https://github.com/Donnie-Brown)
-- OWASP Slack: [https://owasp.slack.com](https://owasp.slack.com)
-- Suggested channel: `#project-blt`
-
-## Documentation in This Repo
-
-- `ARCHITECTURE.md`
-- `DEPLOYMENT.md`
-- `INTEGRATIONS.md`
-- `MENTOR_CHECKLIST.md`
-- `MCP_Production_Readiness_Report.md`
-
-## Current Validation Status
-
-- Test status: `32 passed`
-- Structure status: packaged in `blt_mcp/`
-- Readiness: submission-ready prototype
+- OWASP BLT org: <https://github.com/OWASP-BLT>
+- BLT repository: <https://github.com/OWASP-BLT/BLT>
+- BLT platform: <https://www.bugheist.com>
+- MCP docs: <https://modelcontextprotocol.io/docs>
+- MCP Python SDK: <https://github.com/modelcontextprotocol/python-sdk>
