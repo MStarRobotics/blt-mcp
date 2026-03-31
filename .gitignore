@@ -1,0 +1,24 @@
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local runtime/state artifacts
+.blt_mcp_idempotency.sqlite3
+*.sqlite3
+
+# Local packaging artifacts
+*.zip
+
+# OS files
+.DS_Store
